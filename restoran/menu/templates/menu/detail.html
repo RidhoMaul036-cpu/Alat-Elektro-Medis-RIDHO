@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Detail Alat</title><link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/flatly/bootstrap.min.css" rel="stylesheet"></head>
+<body class="bg-light"><div class="container mt-5"><div class="row justify-content-center"><div class="col-md-6"><div class="card shadow border-0">
+    <div class="card-header bg-info text-white text-center"><h4 class="mb-0 fw-bold">🔍 Detail Alat Elektromedis</h4></div>
+    <div class="card-body p-4">
+        <table class="table table-bordered">
+            <tr><th>Kode Alat</th><td>{{ alat.kode_alat }}</td></tr>
+            <tr><th>Nama Alat</th><td>{{ alat.nama_alat }}</td></tr>
+            <tr><th>Jenis Alat</th><td>{{ alat.jenis_alat }}</td></tr>
+            <tr><th>Lokasi</th><td>{{ alat.lokasi }}</td></tr>
+            <tr><th>Tahun Pengadaan</th><td>{{ alat.tahun_pengadaan }}</td></tr>
+            <tr><th>Kondisi</th><td><span class="badge bg-secondary">{{ alat.kondisi }}</span></td></tr>
+            <tr><th>Status Kelayakan</th><td class="fw-bold text-success">{{ alat.status_kelayakan }}</td></tr>
+        </table>
+        <div class="d-grid mt-4"><a href="/" class="btn btn-secondary py-2 fw-bold">🔙 Kembali ke Daftar</a></div>
+    </div>
+</div></div></div></div></body>
+</html>

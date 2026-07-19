@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Informasi Alat Elektromedis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/flatly/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/"><i class="fa-solid fa-heart-pulse me-2"></i>SIM Alat Elektromedis</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Algoritma Ringkasan Jumlah Alat (Perulangan) -->
+        <div class="row mb-4 text-center">
+            <div class="col-md-4">
+                <div class="card bg-success text-white shadow-sm border-0">
+                    <div class="card-body"><h5>🟢 Kondisi Baik</h5><h2 class="fw-bold">{{ jumlah_baik }}</h2></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-warning text-dark shadow-sm border-0">
+                    <div class="card-body"><h5>🟡 Perlu Perawatan</h5><h2 class="fw-bold">{{ jumlah_perawatan }}</h2></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-danger text-white shadow-sm border-0">
+                    <div class="card-body"><h5>🔴 Kondisi Rusak</h5><h2 class="fw-bold">{{ jumlah_rusak }}</h2></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Tambah & Form Pencarian -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 gap-3">
+            <a href="/create" class="btn btn-primary fw-bold"><i class="fa-solid fa-plus me-2"></i>Registrasi Alat Baru</a>
+            <form method="GET" action="" class="d-flex w-50">
+                <input type="text" name="q" value="{{ query }}" class="form-control me-2" placeholder="Cari nama atau kode alat...">
+                <button type="submit" class="btn btn-secondary"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </div>
+
+        <!-- Tabel Data -->
+        <div class="card shadow border-0 rounded-3 overflow-hidden">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">Kode</th>
+                        <th>Nama Alat</th>
+                        <th>Jenis Alat</th>
+                        <th>Kondisi</th>
+                        <th>Status Kelayakan</th>
+                        <th class="pe-4 text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for alat in data %}
+                    <tr>
+                        <td class="fw-bold ps-4">{{ alat.kode_alat }}</td>
+                        <td>{{ alat.nama_alat }}</td>
+                        <td>{{ alat.jenis_alat }}</td>
+                        <td>
+                            {% if alat.kondisi == 'Baik' %}<span class="badge bg-success">Baik</span>
+                            {% elif alat.kondisi == 'Perlu Perawatan' %}<span class="badge bg-warning text-dark">Perlu Perawatan</span>
+                            {% else %}<span class="badge bg-danger">Rusak</span>{% endif %}
+                        </td>
+                        <td class="fw-semibold text-primary">{{ alat.status_kelayakan }}</td>
+                        <td class="pe-4 text-center">
+                            <a href="/detail/{{ alat.id }}" class="btn btn-sm btn-info text-white"><i class="fa-solid fa-eye"></i> Detail</a>
+                            <a href="/update/{{ alat.id }}" class="btn btn-sm btn-warning text-dark"><i class="fa-solid fa-pen"></i> Edit</a>
+                            <a href="/delete/{{ alat.id }}" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i> Hapus</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="text-center py-4 text-muted">Data tidak ditemukan atau masih kosong.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- NOTIFIKASI SAWERIA PATRICK MEDIS -->
+    <div id="saweria-alert" class="saweria-toast shadow" style="display: none;">
+        <img src="https://media.tenor.com/492sQ4n8y78AAAAi/patrick-star-sponge-bob.gif" alt="Patrick" class="patrick-img">
+        <div class="saweria-text">
+            <h5>✨ Alat Medis Terdaftar! ✨</h5>
+            <p>Data alat elektromedis sukses disimpan ke rekam medis.</p>
+        </div>
+        <audio id="saweria-sound"><source src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" type="audio/wav"></audio>
+    </div>
+    <style>
+        .saweria-toast { position: fixed; top: 20%; left: 50%; transform: translateX(-50%); background: white; border: 3px solid #00bc8c; border-radius: 15px; padding: 20px; display: flex; align-items: center; z-index: 9999; }
+        .patrick-img { width: 90px; height: 90px; margin-right: 20px; }
+        .show-saweria { display: flex !important; animation: fadeInOut 4s forwards; }
+        @keyframes fadeInOut { 0%, 100% { opacity: 0; transform: translate(-50%, -20px); } 10%, 90% { opacity: 1; transform: translate(-50%, 0); } }
+    </style>
+    <script>
+        if (localStorage.getItem('tambah_menu_sukses') === 'ya') {
+            document.getElementById('saweria-alert').classList.add('show-saweria');
+            document.getElementById('saweria-sound').play().catch(e => console.log(e));
+            localStorage.removeItem('tambah_menu_sukses');
+        }
+    </script>
+</body>
+</html>

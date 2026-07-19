@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Konfirmasi Hapus</title><link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/flatly/bootstrap.min.css" rel="stylesheet"></head>
+<body class="bg-light"><div class="container mt-5"><div class="row justify-content-center"><div class="col-md-6"><div class="card shadow border-0 border-top border-danger border-5 text-center">
+    <div class="card-body p-5">
+        <h2 class="text-danger fw-bold mb-3">⚠️ Hapus Data?</h2>
+        <p class="lead mb-4">Apakah Anda yakin ingin menghapus data alat <strong>{{ alat.nama_alat }}</strong> ({{ alat.kode_alat }}) secara permanen?</p>
+        <form method="POST">{% csrf_token %}
+            <button type="submit" class="btn btn-danger px-4 py-2 fw-bold me-2">🚨 Ya, Hapus Data</button>
+            <a href="/" class="btn btn-secondary px-4 py-2 fw-bold">Batal</a>
+        </form>
+    </div>
+</div></div></div></div></body>
+</html>
